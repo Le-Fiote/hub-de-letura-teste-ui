@@ -19,6 +19,7 @@
   },
   "homepage": "https://github.com/Le-Fiote/hub-de-letura-teste-ui#readme",
   "dependencies": {
+    "@faker-js/faker": "^10.6.0",
     "cypress": "^16.4.0"
   }
 }
