@@ -8,6 +8,10 @@ describe('Funcionalidade: Cadastro no hub de Leitura', () => {
         CadastroPage.visitarPaginaCadastro()
     });
 
+    afterEach(() => {
+        cy.screenshot()
+    });
+
     it('Deve preencher formulário de cadastro com sucesso, usando função JS', () => {
         let email = `teste${Date.now()}@teste.com`
         cy.get('#name').type('Wendel')
@@ -17,7 +21,7 @@ describe('Funcionalidade: Cadastro no hub de Leitura', () => {
         cy.get('#confirm-password').type('Teste@123')
         cy.get('#terms-agreement').check()
         cy.get('#register-btn').click()
-        //Resultado esperado
+        //voltar como estava //falhando de proposito
         cy.url().should('include', 'dashboard')
     });
 
@@ -56,7 +60,7 @@ describe('Funcionalidade: Cadastro no hub de Leitura', () => {
         cy.url().should('include', 'dashboard')
     });
 
-    it.only('Deve validar mensagem ao tentar cadastrar sem preencher nome', () => {
+    it('Deve validar mensagem ao tentar cadastrar sem preencher nome', () => {
         let email = faker.internet.email()
         let telefone = faker.phone.number('62#########')
         CadastroPage.preencherCadastro('', email, 'telefone', 'senha123', 'senha123')
