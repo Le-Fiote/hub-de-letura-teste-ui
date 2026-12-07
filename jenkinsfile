@@ -12,9 +12,9 @@ pipeline {
 
         stage("Instalar dependencias do projeto") {
             steps {
-                dir ('hub-de-leitura-integrado') {
+                dir ('hub-de-leitura-integrado-wendel') {
                     bat 'npm install'
-                    bat 'npm start'
+                    bat 'npm run'
                 }
             }
         }
