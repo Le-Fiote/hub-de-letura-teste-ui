@@ -40,17 +40,18 @@ pipeline {
             steps {
                 dir('hub-de-leitura-integrado-wendel') {
                     bat '''
-                        start "Hub de Leitura" /B cmd /c "npm start"
-                        timeout /t 10 /nobreak
-                    '''
-                }
-            }
+                start "" /B cmd /c "npm start > server.log 2>&1"
+                powershell -NoProfile -Command "Start-Sleep -Seconds 10"
+                type server.log
+            '''
+             }
         }
+    }
 
         stage('Clonar o projeto de teste') {
             steps {
                 bat '''
-                    git clone https://github.com/Le-Fiote/hub-de-letura-teste-ui.git
+                git clone https://github.com/Le-Fiote/hub-de-letura-teste-ui.git
                 '''
             }
         }
