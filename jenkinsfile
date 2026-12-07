@@ -23,7 +23,7 @@ pipeline {
         stage('Clonar o hub de leitura integrado') {
             steps {
                 bat '''
-                    git clone https://github.com/Le-Fiote/hub-de-leitura-integrado-wendel.git
+                    git clone --depth 1 https://github.com/Le-Fiote/hub-de-leitura-integrado-wendel.git
                 '''
             }
         }
@@ -51,7 +51,7 @@ pipeline {
         stage('Clonar o projeto de teste') {
             steps {
                 bat '''
-                git clone https://github.com/Le-Fiote/hub-de-letura-teste-ui.git
+                git clone --depth 1 https://github.com/Le-Fiote/hub-de-letura-teste-ui.git
                 '''
             }
         }
@@ -75,6 +75,10 @@ pipeline {
 
     post {
         always {
+            dir ('hub-de-letura-teste-ui'){
+                            archiveArtifacts artifacts: 'cypress/screenshots/**/*.*, cypress/videos/**/*.*', allowEmptyArchive: true
+            }
+            archiveArtifacts artifacts: 'cypress/screenshots/**/*.*, cypress/videos/**/*.*', allowEmptyArchive: true
             echo 'Finalizando pipeline...'
             bat 'taskkill /F /IM node.exe >nul 2>&1 & exit /b 0'
         }
