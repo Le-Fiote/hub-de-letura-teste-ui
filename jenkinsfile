@@ -1,57 +1,89 @@
+
 pipeline {
     agent any
-    tools { nodejs "nodejs"}
+
+    tools {
+        nodejs "nodejs"
+    }
 
     stages {
 
         stage('Limpar workspace') {
             steps {
-            dir('hub-de-leitura-integrado-wendel') {
-              deleteDir()
-        }
+                dir('hub-de-leitura-integrado-wendel') {
+                    deleteDir()
+                }
+
+                dir('hub-de-letura-teste-ui') {
+                    deleteDir()
+                }
             }
         }
-        stage("Clonar o hub de leitura integrado") {
+
+        stage('Clonar o hub de leitura integrado') {
             steps {
                 bat '''
-                    if exist hub-de-leitura-integrado-wendel rmdir /s /q hub-de-leitura-integrado-wendel 
                     git clone https://github.com/Le-Fiote/hub-de-leitura-integrado-wendel.git
                 '''
             }
         }
 
-        stage("Instalar dependencias do projeto") {
+        stage('Instalar dependencias do projeto') {
             steps {
-                dir ('hub-de-leitura-integrado-wendel') {
-                    bat '''
-                        call npm install
-                        start /B npm start
-                        '''                    
+                dir('hub-de-leitura-integrado-wendel') {
+                    bat 'call npm install'
                 }
             }
         }
-        
-        stage ("Clonar o projeto de teste") {
+
+        stage('Iniciar servidor do Hub de Leitura') {
+            steps {
+                dir('hub-de-leitura-integrado-wendel') {
+                    bat '''
+                        start "Hub de Leitura" /B cmd /c "npm start"
+                        timeout /t 10 /nobreak
+                    '''
+                }
+            }
+        }
+
+        stage('Clonar o projeto de teste') {
             steps {
                 bat '''
-                     if exist hub-de-leitura-integrado-wendel rmdir /s /q hub-de-leitura-teste-ui
-                    git clone https://github.com/Le-Fiote/hub-de-leitura-teste-ui
+                    git clone https://github.com/Le-Fiote/hub-de-letura-teste-ui.git
                 '''
             }
         }
 
-        stage ("Instalar dependencias do projeto de teste") {
+        stage('Instalar dependencias do projeto de teste') {
             steps {
-                dir ('hub-de-leitura-teste-ui') {
-                    bat 'call npm test'
+                dir('hub-de-letura-teste-ui') {
+                    bat 'call npm install'
                 }
             }
         }
 
-        post {
-            always {
-                bat 'taskkill /F /IM node.exe || exit 0'
+        stage('Executar testes Cypress') {
+            steps {
+                dir('hub-de-letura-teste-ui') {
+                    bat 'call npx cypress run'
+                }
             }
+        }
+    }
+
+    post {
+        always {
+            echo 'Finalizando pipeline...'
+            bat 'taskkill /F /IM node.exe >nul 2>&1 & exit /b 0'
+        }
+
+        success {
+            echo 'Pipeline executado com sucesso!'
+        }
+
+        failure {
+            echo 'O pipeline apresentou uma falha!'
         }
     }
 }
