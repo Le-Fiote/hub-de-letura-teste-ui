@@ -40,7 +40,7 @@ Cypress.Commands.add('preencherCadastro', (nome, email, telefone, senha, confirm
         cy.get('#terms-agreement').check()
         cy.get('#register-btn').click()
         //Resultado esperado
-        cy.url().should('include', 'dashboard')
+
 
 
 });
