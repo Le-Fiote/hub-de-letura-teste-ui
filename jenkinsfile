@@ -21,7 +21,7 @@ pipeline {
             steps {
                 dir ('hub-de-leitura-integrado-wendel') {
                     bat 'npm install'
-                    bat 'npm run'
+                    bat 'npm start'
                 }
             }
         }
